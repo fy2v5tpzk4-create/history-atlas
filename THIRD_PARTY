@@ -1,0 +1,66 @@
+History Atlas 0.9.0-rc.1
+Third-party notices / 第三方声明
+
+The root MIT licence covers original project code. Preserve each upstream
+notice and licence independently. The build embeds credits in the offline
+HTML. No third-party rights are granted by the project owner.
+
+1. Three.js r149 (three 0.149.0)
+   vendor/three.min.js is the unmodified classic build.
+   https://github.com/mrdoob/three.js/tree/r149
+   https://www.npmjs.com/package/three/v/0.149.0
+   Full MIT notice retained in vendor/three.LICENSE, src/scene.js and below.
+   原始版权头与 MIT 全文均保留。
+
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+2. Natural Earth · public domain
+   Made with Natural Earth. Free vector and raster map data.
+   https://www.naturalearthdata.com/about/terms-of-use/
+   data/land.geojson is the original 1:110m physical land layer, renamed.
+   https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
+   data/relief.js is the project's embedded 5400 × 2700 WebP (quality 80)
+   made from the 1:50m shaded relief raster.
+   https://naturalearth.s3.amazonaws.com/50m_raster/SR_50M.zip
+   仅使用公有领域陆地轮廓和晕渲地形。现代自然地理仅供定位。
+   This status does not extend to historical boundaries.
+
+3. Excluded upstream / 仅保留既有声明和许可文本
+   Historical Basemaps by André Ourednik and contributors.
+   https://github.com/aourednik/historical-basemaps
+   https://github.com/aourednik/historical-basemaps/blob/master/LICENSE
+   Upstream GNU GPL version 3 text retained verbatim as a reference in
+   licenses/basemaps-GPL3.txt. No Historical Basemaps input, geometry,
+   compiled layer, classroom map, or GPL map adaptation script is shipped.
+   保留上游 GPLv3 声明与原许可文本。由于部分底层资料权利链待核，
+   历史政区和派生图全部排除。没有对相关权利作重新许可。
+
+4. References, tools and excluded materials
+   Place names, dates, site references and URLs in procedural scene
+   controls are identifiers. No UNESCO page, photograph, archive
+   transcript, textbook, Cambridge paper, syllabus or mark scheme is
+   distributed. No institutional endorsement or trademark licence.
+   Python, Node.js, Playwright, browsers and GitHub Actions are external
+   tools, not vendored dependencies. System fonts are not packaged.
+   书目和网址用于定位。档案、教材、官方考试材料、第三方网页与
+   字体均未打包。外部开发工具各自适用其原有条款。

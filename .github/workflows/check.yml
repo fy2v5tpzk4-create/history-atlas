@@ -1,0 +1,61 @@
+name: Public source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify inventory, build twice and scan history
+        run: |
+          python3 tests/public.py
+          python3 tools/scan.py --history dist/History-Atlas.html
+          echo 'f9878a46ad3c3e85e520767f81ff7bb533f3c96da9758a7fd6ac2cba3ddbabc1  dist/History-Atlas.html' | sha256sum -c -
+      - name: Policy, trade and long-run simulation checks
+        run: |
+          node tests/sim.cjs
+          node tests/dynamics.cjs
+      - name: Audit runtime and test dependencies and check licences
+        run: |
+          printf '%s\n' '{"private":true,"dependencies":{"three":"0.149.0","playwright":"1.62.1"}}' > package.json
+          npm install --ignore-scripts --no-fund --no-audit
+          npm audit --audit-level=low
+          cmp vendor/three.min.js node_modules/three/build/three.min.js
+          cmp vendor/three.LICENSE node_modules/three/LICENSE
+          echo '1c2da83292b68054237ecf738e446fd013ec8b8522cd5391227071f9d414a063  LICENSE' | sha256sum -c -
+          echo '11a54ea46fe1bd7b481d3c114236d64189fca485b5b55c11817acd51d806094f  THIRD_PARTY' | sha256sum -c -
+          echo '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  licenses/basemaps-GPL3.txt' | sha256sum -c -
+          node <<'JS'
+          const expected = {
+            three: ['0.149.0','MIT'],
+            playwright: ['1.62.1','Apache-2.0'],
+            'playwright-core': ['1.62.1','Apache-2.0'],
+            fsevents: ['2.3.2','MIT']
+          };
+          const assert = require('node:assert/strict');
+          for (const [path, mod] of Object.entries(require('./package-lock.json').packages)) {
+            if (!path) continue;
+            assert.deepEqual([mod.version,mod.license],expected[path.replace(/^node_modules\//,'')]);
+            assert.match(mod.integrity,/^sha512-/);
+          }
+          JS
+      - name: Local file and offline browser regressions
+        run: |
+          npx --no-install playwright install --with-deps webkit chromium
+          node tests/start.cjs webkit
+          node tests/start.cjs chromium
+          node tests/sim.cjs --browser
+          node tests/export.cjs
+          git diff --exit-code

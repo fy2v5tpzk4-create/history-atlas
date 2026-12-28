@@ -1,0 +1,16 @@
+dist/
+node_modules/
+__pycache__/
+*.log
+*.tmp
+.DS_Store
+*.zip
+*.bundle
+*.pem
+.env*
+*.key
+*.bak
+saves/
+*.json
+*.pdf
+*.docx
